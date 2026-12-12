@@ -752,7 +752,7 @@ const blogListJsonLd = {
 					filteredItems = Array.from(listItems).filter(item => matchedIds.has(item.getAttribute('data-id')));
 					showPage(1);
 
-					showPagination(false);
+					showPagination(totalPages > 1);
 					noResults.style.display = results.length === 0 ? 'block' : 'none';
 				}
 

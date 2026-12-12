@@ -10,9 +10,9 @@ import Header from "../components/Header.astro";
 import { SITE_AUTHOR, SITE_TITLE, SITE_URL } from "../consts";
 import { serializeJsonLd } from "../utils/jsonLd";
 
-type Props = CollectionEntry<"blog">["data"];
+type Props = CollectionEntry<"blog">["data"] & { showOutline?: boolean };
 
-const { title, description, pubDate, latestChangeDate, heroImage, tags } =
+const { title, description, pubDate, latestChangeDate, heroImage, tags, showOutline = true } =
   Astro.props;
 const pageTitle = title.includes(SITE_TITLE)
   ? title
@@ -114,6 +114,10 @@ const breadcrumbJsonLd = {
         align-items: start;
         width: min(1180px, calc(100% - 2rem));
         margin: 0 auto;
+      }
+      .article-layout.single-column {
+        display: block;
+        max-width: 800px;
       }
       .prose {
         width: 100%;
@@ -372,7 +376,7 @@ const breadcrumbJsonLd = {
             />
           )}
         </div>
-        <div class="article-layout">
+        <div class:list={["article-layout", { "single-column": !showOutline }]}>
           <div class="prose">
             <div class="title">
               <div class="date" data-pagefind-ignore>
@@ -394,7 +398,7 @@ const breadcrumbJsonLd = {
               <slot />
             </div>
           </div>
-          <ArticleOutline />
+          {showOutline && <ArticleOutline />}
         </div>
       </article>
     </main>
