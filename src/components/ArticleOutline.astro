@@ -5,6 +5,7 @@
 
 <button
   class="outline-trigger"
+  data-pagefind-ignore
   type="button"
   aria-controls="article-outline"
   aria-expanded="false"
@@ -17,7 +18,7 @@
 
 <div class="outline-backdrop" aria-hidden="true"></div>
 
-<aside id="article-outline" class="article-outline" aria-label="文章大纲">
+<aside id="article-outline" class="article-outline" aria-label="文章大纲" data-pagefind-ignore>
   <div class="outline-panel">
     <div class="outline-header">
       <div>
@@ -360,10 +361,11 @@
       item.className = "outline-heading";
       item.style.setProperty("--outline-level", String(level));
       const link = document.createElement("a");
-      link.href = `#${id}`;
+      link.href = `#${encodeURIComponent(id)}`;
       link.textContent = shorten(fullText, 34);
       link.title = fullText;
       link.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         openOutline(false);
         history.replaceState(null, "", `#${encodeURIComponent(id)}`);
@@ -400,16 +402,14 @@
       ticking = false;
     }
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!ticking) {
-          requestAnimationFrame(updateActiveItem);
-          ticking = true;
-        }
-      },
-      { passive: true },
-    );
+    function scheduleActiveUpdate() {
+      if (!ticking) {
+        requestAnimationFrame(updateActiveItem);
+        ticking = true;
+      }
+    }
+    window.addEventListener("scroll", scheduleActiveUpdate, { passive: true });
+    window.addEventListener("resize", scheduleActiveUpdate);
       updateActiveItem();
     }
 

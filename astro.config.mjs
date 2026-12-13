@@ -7,6 +7,10 @@ import { defineConfig, fontProviders } from "astro/config";
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.navilee.com",
+  redirects: {
+    "/blog/手写题/异步并发": "/blog/手写题/1异步并发/",
+    "/blog/手写题/useref与usestate": "/blog/知识/useref与usestate/",
+  },
   integrations: [mdx(), sitemap()],
   markdown: {
     shikiConfig: {
