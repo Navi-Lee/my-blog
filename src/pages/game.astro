@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="午夜交付：原创霓虹港城街机驾驶游戏。"><meta name="theme-color" content="#0b1425"><title>午夜交付 | Navi Lee</title><style is:inline>*{box-sizing:border-box}:root{color-scheme:dark;--mint:#71f5c0;--line:#8598b336}body{margin:0;color:#eff6ff;background:radial-gradient(ellipse at 30% 0,#18253d,#070b13 66%);font:16px/1.45 system-ui,sans-serif;min-height:100vh}.shell{width:min(100%,1080px);margin:auto;padding:22px 24px 18px}.top,.actions,.hud,.stats,.mobile,.pad,.foot{display:flex;align-items:center;gap:10px}.top,.hud,.mobile,.foot{justify-content:space-between}.top{margin-bottom:14px}.brand{font-weight:900;font-size:22px;letter-spacing:.12em}.brand small,.eyebrow,.hud small{display:block;color:var(--mint);font:700 10px/1.35 monospace;letter-spacing:.19em}.tag{color:#9baac2;font:12px monospace}.card,.panel,button{border:1px solid var(--line);background:#0d1724ed;border-radius:12px}button{color:inherit;font:inherit;min-height:44px;padding:0 15px;cursor:pointer}button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.primary,button.pressed,button:active{background:var(--mint);color:#071611;font-weight:800}.stage{position:relative;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 70px #0008}.scene{position:relative}#game{display:block;width:100%;aspect-ratio:8/5;background:#0f1826;touch-action:none}.hud,.overlay{position:absolute;inset:0}.hud{pointer-events:none;align-items:flex-start;padding:clamp(8px,2vw,18px);z-index:2}.stats{align-items:stretch}.card{padding:8px 13px;font-variant-numeric:tabular-nums;box-shadow:0 5px 10px #0002}.card strong{color:var(--mint)}.card.alert strong{color:#ff809b}.pause{pointer-events:auto}.mobile{display:none;pointer-events:none;padding:8px;background:#0b111e}.pad{pointer-events:auto;touch-action:none;user-select:none}.pad button{min-width:48px;width:clamp(48px,10vw,70px);min-height:48px;padding:0;font-size:20px;touch-action:none}.overlay{display:grid;place-items:center;background:linear-gradient(135deg,#060b14d8,#060b1472);z-index:3;overflow:auto}.panel{padding:clamp(16px,3vw,36px);width:min(90%,460px);background:#0b1425f0;text-align:left;box-shadow:0 17px 55px #0009}.panel h1{font-size:clamp(24px,5vw,48px);letter-spacing:-.05em;margin:.03em 0;line-height:1.2}.panel p{color:#c6d4e9;margin:10px 0 18px}.foot{padding:12px 2px;color:#aab9ce;font-size:13px}.foot a{color:var(--mint)}kbd{font-family:monospace;background:#25324a;border-radius:4px;padding:2px 5px}.readyHelp{font-size:13px}[hidden]{display:none!important}@media(any-pointer:coarse){.mobile{display:flex}}@media(max-width:620px){.shell{padding:10px 6px}.brand{font-size:16px}.tag,.keys{display:none}.stats{gap:4px}.card{font-size:12px;padding:5px 7px}.hud{gap:3px}.hud .pause{min-height:38px;padding:0 9px}.stage{border-radius:10px}.panel p{margin:6px 0 9px;font-size:13px}.panel .readyHelp{display:none}}@media(orientation:landscape) and (max-height:540px) and (any-pointer:coarse){.top,.foot{display:none}.shell{padding:0;width:min(100%,184dvh)}.mobile{position:absolute;z-index:2;bottom:3px;left:0;right:0;background:none}.stage{border-radius:0}}</style><body><main class="shell" data-pagefind-ignore><header class="top"><div class="brand"><small>NAVI LEE / ARCADE 01</small>午夜交付</div><div class="actions"><span class="tag">NIGHT SHIFT · PORT 04</span><button id="sound" type="button" aria-pressed="false">开启音效</button></div></header><div class="stage"><div class="scene"><canvas id="game" width="960" height="600" aria-label="午夜交付游戏画面"></canvas><div class="hud"><div class="card"><small id="progress">路线 01 / 04</small><strong id="objective">取走霓虹包裹</strong> <span id="range"></span></div><div class="stats"><div class="card alert"><small>追缉</small><strong id="heat">☆☆☆</strong></div><div class="card"><small>剩余</small><strong id="timer">100 秒</strong></div><button class="pause" id="pause" type="button" aria-label="暂停">Ⅱ</button></div></div><div id="overlay" class="overlay"><div class="panel"><span class="eyebrow" id="chapter">MIDNIGHT COURIER / 港城夜班</span><h1 id="headline">午夜交付</h1><p id="intro">四站，一辆车。把包裹送到南湾，别让巡逻车连续贴住你。</p><p class="readyHelp">驾驶 <kbd>WASD</kbd> 或 <kbd>方向键</kbd>　手刹 <kbd>空格</kbd></p><button class="primary" id="start" type="button">开始配送</button></div></div></div><div class="mobile" id="mobile" hidden><div class="pad"><button data-key="left" aria-label="左转">←</button><button data-key="right" aria-label="右转">→</button></div><div class="pad"><button data-key="enter" aria-label="上下车">E</button><button data-key="brake" aria-label="手刹">■</button><button data-key="down" aria-label="倒车">↓</button><button data-key="up" aria-label="油门">↑</button></div></div></div><footer class="foot"><a href="/">← 回到 Navi Lee</a><span class="keys"><kbd>E</kbd> 上下车　<kbd>P</kbd> 暂停　<kbd>R</kbd> 重开</span></footer></main><script is:inline>
+function createCity(){
+const size=1800,blocks=[],map=document.createElement("canvas");map.width=map.height=size;const c=map.getContext("2d"),rect=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(x,y,w,h)};
+function glow(x,y,r,k){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,k+"55");g.addColorStop(1,k+"00");rect(x-r,y-r,r*2,r*2,g)}
+rect(0,0,size,size,"#182436");
+for(let axis=0;axis<2;axis++){c.save();if(axis)c.transform(0,1,1,0,0,0);
+for(let y=150;y<size;y+=300)for(let center=0;center<=size;center+=300){const x=center-92;
+for(const side of [-1,1]){rect(x,y+side*54,184,2,"#72849a");rect(x,y+side*48,184,1,"#364860");for(let i=0;i<7;i++)rect(x+6+i*26,y+side*25,12,1,"#516377")}
+for(let i=0;i<10;i++)rect(x+3+i*18,y-1,10,2,"#967950");
+for(const end of [x+1,x+176])for(let j=-43;j<=43;j+=8)rect(end,y+j,7,4,"#738096")}
+c.restore()}
+const neon=["#47e9ff","#ff599f","#ffbf62","#ad91ff","#52f5b1"],roofs=["#24344e","#302e49","#22384a","#35314c"];
+for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const X=i*300,Y=j*300,k=i*13+j*7,n=neon[k%5],x=X-79,y=Y-79;
+blocks.push({x:Math.max(0,x),y:Math.max(0,y),w:i===0||i===6?79:158,h:j===0||j===6?79:158});
+rect(X-92,Y-92,184,184,"#53617a");rect(X-90,Y-90,180,180,"#35435b");
+for(let a=-72;a<=72;a+=24){rect(X+a,Y-90,1,180,"#29394e");rect(X-90,Y+a,180,1,"#29394e")}
+rect(x+6,y+8,158,158,"#101828");rect(x,y,158,158,"#101a2d");rect(x+3,y+3,152,147,"#50607a");rect(x+6,y+6,146,141,roofs[k%4]);
+for(let a=8;a<150;a+=12)rect(x+a,y+151,7,4,(a+k)%5<2?n:"#334560");
+rect(x+10,y+4,60,3,n);rect(x+4,y+4,3,43,n);glow(x+12,y+8,50,n);
+for(let a=0;a<2+k%3;a++){const u=x+16+a*29,v=y+97;rect(u+3,v+4,24,26,"#182335");rect(u,v,24,26,"#536379");for(let b=4;b<23;b+=4)rect(u+4,v+b,16,2,"#29364b")}
+rect(x+88,y+17,50,36,"#172638");for(let a=0;a<4;a++)rect(x+92+a*11,y+21,8,28,"#385675");
+if(k%3===0){c.font="bold 15px monospace";c.fillStyle=n;c.fillText(["NOVA","LUX","PORT","WAVE","ARC"][k%5],x+18,y+58)}
+for(const a of [-1,1]){glow(X+a*86,Y+a*86,36,n);rect(X+a*86-2,Y+a*86-2,4,4,"#e3fbff")}}
+return {size,blocks,draw(c){c.drawImage(map,0,0)}}}
+function createDriving(){
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
+function step(p,i,dt,blocked){const r=p.inCar?13:7,dx=+!!i.right-+!!i.left,dy=+!!i.down-+!!i.up;
+if(p.inCar){const gas=-dy;if(i.brake)p.v*=Math.exp(-6*dt);else if(gas)p.v+=gas*(p.v*gas<0?440:245)*dt;else p.v*=Math.exp(-1.45*dt);p.v=clamp(p.v,-105,335);if(Math.abs(p.v)<1&&!gas)p.v=0;p.a+=dx*Math.sign(p.v)*Math.min(1,Math.abs(p.v)/42)*(i.brake?4.1:2.7)*dt}
+else{if(dx||dy)p.a=Math.atan2(dy,dx);p.v=(dx||dy)?112:0}
+const n=Math.max(1,Math.ceil(Math.abs(p.v)*dt/4)),sx=Math.cos(p.a)*p.v*dt/n,sy=Math.sin(p.a)*p.v*dt/n;let hx=false,hy=false;
+for(let j=0;j<n;j++){if(!blocked(p.x+sx,p.y,r))p.x+=sx;else hx=true;if(!blocked(p.x,p.y+sy,r))p.y+=sy;else hy=true}
+if(p.inCar&&(hx||hy))p.v*=Math.hypot(hx?0:Math.cos(p.a),hy?0:Math.sin(p.a))*.96}
+function drawCar(c,p,col="#14d8bd"){c.save();c.translate(p.x,p.y);c.rotate(p.a);
+function box(x,y,w,h,k,r=0){c.fillStyle=k;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+const g=c.createLinearGradient(16,0,83,0);g.addColorStop(0,"#e1ffcf40");g.addColorStop(1,"#e1ffcf00");
+for(const s of [-1,1]){c.fillStyle=g;c.beginPath();c.moveTo(16,s*8);c.lineTo(83,s*30);c.lineTo(83,-s*5);c.closePath();c.fill()}
+box(-18,-8,40,22,"#07121c88",6);for(const x of [-13,7])for(const y of [-11,8])box(x,y,8,3,"#101824",1);
+box(-19,-10,38,20,"#071726",5);box(-18,-9,36,18,col,4);box(-12,-7,21,14,"#102a3b",4);box(4,-6,4,12,"#386079",2);box(-8,-6,10,12,col,2);
+for(const x of [-17,-8,9])box(x,-2,x===-8?10:6,3,"#d6fc54");for(const y of [-7,4]){box(15,y,3,3,"#faffd9",1);box(-18,y,2,3,"#ff475b",1)}c.restore()}
+function draw(c,p){if(p.inCar)return drawCar(c,p);c.save();c.translate(p.x,p.y);c.rotate(p.a);const disk=(x,y,r,k)=>{c.fillStyle=k;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()};const w=p.v?Math.sin(performance.now()/72)*3:0;disk(1,2,8,"#08172077");disk(w,-3,3,"#0c2131");disk(-w,3,3,"#0c2131");disk(0,-5,3.5,"#d6fc54");disk(0,5,3.5,"#d6fc54");disk(0,0,6,"#12ceb0");disk(2,0,4.5,"#ffc49a");disk(0,0,3.8,"#203448");c.restore()}
+return {step,draw,drawCar}}
+function createPursuit(){
+const cars=[],grid=n=>Math.max(150,Math.min(1650,150+300*Math.round((n-150)/300)));let flash=0;
+function step(p,heat,dt,blocked,clock){flash=Math.floor(clock*7)%2;const count=Math.max(0,Math.min(3,Math.ceil(heat)));if(cars.length>count)cars.length=count;if(!count)return false;
+while(cars.length<count){const spots=[];for(let x=150;x<1800;x+=300)for(let y=150;y<1800;y+=300){const d=Math.hypot(x-p.x,y-p.y);if(d>390&&!blocked(x,y,15)&&cars.every(c=>Math.hypot(x-c.x,y-c.y)>180))spots.push({x,y,d})}if(!spots.length)break;spots.sort((a,b)=>a.d-b.d);const{x,y}=spots[0];cars.push({x,y,a:0,v:0,tx:x,ty:y})}
+let hit=false;
+for(const c of cars){const dx=p.x-c.x,dy=p.y-c.y,dist=Math.hypot(dx,dy),radius=p.inCar?30:21;
+if(dist<radius){hit=true;c.v=0;continue}
+let clear=dist<430;for(let s=10;clear&&s<dist;s+=10)clear=!blocked(c.x+dx*s/dist,c.y+dy*s/dist,15);
+if(clear){c.tx=c.x;c.ty=c.y}
+else if(Math.hypot(c.tx-c.x,c.ty-c.y)<4){const x=grid(c.x),y=grid(c.y),gx=grid(p.x),gy=grid(p.y);
+if(Math.abs(c.x-x)>15&&Math.abs(c.y-y)>15){c.tx=Math.abs(c.x-x)<Math.abs(c.y-y)?x:c.x;c.ty=c.tx===x?c.y:y}
+else{c.tx=x;c.ty=y;if(Math.abs(gx-x)>Math.abs(gy-y))c.tx+=Math.sign(gx-x)*300;else if(gy!==y)c.ty+=Math.sign(gy-y)*300}}
+const ux=(clear?p.x:c.tx)-c.x,uy=(clear?p.y:c.ty)-c.y,len=Math.hypot(ux,uy);if(len<.01)continue;c.a=Math.atan2(uy,ux);c.v=Math.min(c.v+175*dt,120+24*heat);
+const m=Math.min(len,c.v*dt),x=c.x+ux*m/len,y=c.y+uy*m/len;
+if(!blocked(x,y,15)){c.x=x;c.y=y}else{c.v=0;c.tx=c.x;c.ty=c.y}if(Math.hypot(c.x-p.x,c.y-p.y)<radius)hit=true}
+return hit}
+function draw(c,car){for(const p of cars){car(c,p,"#35476f");c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle="#eef2ff";c.fillRect(-5,-9,10,18);for(let i=0;i<2;i++){c.shadowBlur=12;c.fillStyle=c.shadowColor=i^flash?"#ff4268":"#36caff";c.fillRect(-3,i?1:-8,6,7)}c.restore()}}
+return{cars,step,draw}}
+function createMission(){
+const stops=[[750,750,"取走霓虹包裹"],[1350,450,"前往北岸车站"],[1650,1350,"前往东港码头"],[450,1650,"抵达南湾终点"]];
+let i=0,contact=0;const state={target:{x:750,y:750},heat:0,time:100,phase:"playing",label:stops[0][2],score:0,stage:1,contact:0};
+function step(p,dt,caught){if(state.phase!=="playing")return;state.time=Math.max(0,state.time-dt);contact=caught&&state.heat?contact+dt:Math.max(0,contact-dt*2);state.contact=contact;
+if(!state.time||contact>=2.5){state.phase="lost";state.label=state.time?"配送被拦截":"配送超时";state.heat=0;return}
+const t=state.target;if(Math.hypot(p.x-t.x,p.y-t.y)>54)return;state.score+=i?500:150;contact=0;state.contact=0;
+if(++i===stops.length){state.phase="won";state.label="配送成功！";state.score+=Math.ceil(state.time)*10;state.heat=0;return}
+const[x,y,label]=stops[i];Object.assign(state,{target:{x,y},label,heat:i,time:state.time+12,stage:i+1})}
+function draw(c,t){if(state.phase!=="playing")return;c.save();c.translate(state.target.x,state.target.y);c.fillStyle=c.strokeStyle=c.shadowColor=i?"#ffdb58":"#38ffdc";c.shadowBlur=14;for(const [r,a] of [[54,.18],[42+6*Math.sin(t*4),.65]]){c.globalAlpha=a;c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.lineWidth=3;if(r===54)c.fill();c.stroke()}c.globalAlpha=1;c.translate(0,-64+5*Math.sin(t*4));c.beginPath();c.moveTo(-12,-12);c.lineTo(12,-12);c.lineTo(0,4);c.closePath();c.fill();c.restore()}
+return{state,step,draw}}
+function createAudio(){let ctx,master,engine,motor,air,enabled=false;
+function unlock(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC||!enabled)return;if(!ctx){ctx=new AC();master=ctx.createGain();master.gain.value=.24;master.connect(ctx.destination);
+function voice(type,hz,vol){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=hz;g.gain.value=vol;o.connect(g).connect(master);o.start();return[o,g]}[engine,motor]=voice("triangle",44,.02);[,air]=voice("sine",97,.01)}if(ctx.state==="suspended")ctx.resume().catch(()=>{})}
+function update(p,heat){if(!ctx||!enabled)return;const s=Math.min(1,Math.abs(p.v||0)/320),t=ctx.currentTime;engine.frequency.setTargetAtTime(44+87*s+2*Math.sin(t*6),t,.09);motor.gain.setTargetAtTime(p.inCar?.025+.15*s:0,t,.1);air.gain.setTargetAtTime(.01+.025*heat/3,t,.3)}
+function cue(type){if(!ctx||!enabled)return;const notes={pickup:[660,990],won:[392,494,587,784],lost:[330,247,196]}[type];if(!notes)return;notes.forEach((hz,i)=>{const t=ctx.currentTime+i*(type==="pickup"?.075:.14),o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.29,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.36);o.connect(g).connect(master);o.start(t);o.stop(t+.38)})}
+function toggle(){enabled=!enabled;if(enabled)unlock();if(ctx)master.gain.setTargetAtTime(enabled?.24:0,ctx.currentTime,.03);return enabled}return{unlock,update,cue,toggle}}
+const $=id=>document.getElementById(id), c=$("game").getContext("2d"), city=createCity(), drive=createDriving(), audio=createAudio();
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n)), keymap={KeyW:"up",ArrowUp:"up",KeyA:"left",ArrowLeft:"left",KeyS:"down",ArrowDown:"down",KeyD:"right",ArrowRight:"right",Space:"brake"}, held=new Set(), touches=new Map();
+const traffic=Array.from({length:12},(_,i)=>({a:(i%4)*Math.PI/2,line:150+300*(i%6),off:(i*231+145)%1800,x:0,y:0,color:["#b278a6","#dc9961","#7795bb","#a8a371"][i%4]}));
+let p,parked,m,pursuit,cx=450,cy=750,clock=0,last=0,mode="ready";
+function reset(){p={x:450,y:750,a:0,v:0,inCar:true};parked=null;m=createMission();pursuit=createPursuit();cx=450;cy=750;clock=0;updateHud()}
+function blocked(x,y,r){if(x<r||y<r||x>city.size-r||y>city.size-r)return true;return city.blocks.some(b=>{const a=x-clamp(x,b.x,b.x+b.w),d=y-clamp(y,b.y,b.y+b.h);return a*a+d*d<r*r})}
+function inOut(){if(mode!=="play")return;if(!p.inCar){if(parked&&Math.hypot(p.x-parked.x,p.y-parked.y)<48){Object.assign(p,parked,{inCar:true});parked=null}return}
+if(Math.abs(p.v)>55)return;for(const side of [1,-1]){const x=p.x-Math.sin(p.a)*24*side,y=p.y+Math.cos(p.a)*24*side;if(!blocked(x,y,8)){parked={...p,v:0};Object.assign(p,{x,y,v:0,inCar:false});return}}}
+function updateHud(){const s=m.state;const range=Math.hypot(s.target.x-p.x,s.target.y-p.y);$("progress").textContent="路线 0"+s.stage+" / 04";$("objective").textContent=s.label;$("range").textContent=s.phase==="playing"?"· "+Math.round(range)+" m":"";$("heat").textContent="★".repeat(s.heat)+"☆".repeat(3-s.heat);$("timer").textContent=Math.ceil(s.time)+" 秒"}
+function setMode(next){mode=next;held.clear();touches.clear();document.querySelectorAll(".pressed").forEach(b=>b.classList.remove("pressed"));$("overlay").hidden=next==="play";$("mobile").hidden=next!=="play";
+if(next==="play"){$("start").blur();return}
+if(next==="pause"){$("chapter").textContent="MIDNIGHT COURIER / 暂停";$("headline").textContent="暂停";$("intro").textContent="车还在原地。准备好了就继续。";$("start").textContent="继续配送"}
+else if(next==="win"||next==="lose"){let record=0;try{record=+localStorage.getItem("navilee-courier-best-v1")||0;if(m.state.score>record){record=m.state.score;localStorage.setItem("navilee-courier-best-v1",String(record))}}catch{}$("chapter").textContent="MIDNIGHT COURIER / 结算";$("headline").textContent=m.state.label;$("intro").textContent="本局 "+m.state.score+" 分 · 最高 "+record+" 分";$("start").textContent="再来一局"}
+audio.update({v:0,inCar:false},0)}
+function start(){audio.unlock();if(mode!=="pause")reset();setMode("play")}
+$("start").addEventListener("click",start);$("pause").addEventListener("click",()=>{if(mode==="play")setMode("pause")});
+$("sound").addEventListener("click",()=>{const on=audio.toggle();$("sound").textContent=on?"关闭音效":"开启音效";$("sound").setAttribute("aria-pressed",String(on))});
+window.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.code==="Space"&&mode!=="play"&&e.target instanceof HTMLButtonElement)return;if(keymap[e.code]||["KeyE","KeyR","KeyP"].includes(e.code)){e.preventDefault();if(keymap[e.code])held.add(e.code)}
+if(!e.repeat){if(e.code==="KeyE")inOut();if(e.code==="KeyR"){reset();setMode("play")}if(e.code==="KeyP"){if(mode==="play")setMode("pause");else if(mode==="pause")setMode("play")}}});
+window.addEventListener("keyup",e=>held.delete(e.code));window.addEventListener("blur",()=>{if(mode==="play")setMode("pause")});
+document.querySelectorAll("[data-key]").forEach(b=>{b.addEventListener("pointerdown",e=>{e.preventDefault();if(mode!=="play")return;const k=b.dataset.key;if(k==="enter"){inOut();return}b.setPointerCapture(e.pointerId);touches.set(e.pointerId,k);b.classList.add("pressed")});for(const t of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(t,e=>{touches.delete(e.pointerId);if(![...touches.values()].includes(b.dataset.key))b.classList.remove("pressed")})});
+function draw(){
+const z=matchMedia("(max-width:620px)").matches?1.31:1.14;c.fillStyle="#131e31";c.fillRect(0,0,960,600);c.save();c.translate(480,300);c.scale(z,z);c.translate(-cx,-cy);city.draw(c);m.draw(c,clock);
+for(const t of traffic){const horizontal=Math.abs(Math.cos(t.a))>.5,pos=(t.off+clock*58)%1800,dir=horizontal?Math.cos(t.a):Math.sin(t.a);
+if(horizontal){t.x=dir>0?pos:1800-pos;t.y=t.line+dir*27}else{t.x=t.line-dir*27;t.y=dir>0?pos:1800-pos}
+drive.drawCar(c,t,t.color)}
+if(parked)drive.drawCar(c,parked);pursuit.draw(c,drive.drawCar);drive.draw(c,p);
+const t=m.state.target,d=Math.hypot(t.x-p.x,t.y-p.y);
+if(d>75){c.save();c.translate(p.x,p.y);c.rotate(Math.atan2(t.y-p.y,t.x-p.x));c.fillStyle=m.state.heat?"#ffdb58":"#7cfbd3";c.beginPath();c.moveTo(39,0);c.lineTo(25,-5);c.lineTo(27,0);c.lineTo(25,5);c.closePath();c.fill();c.restore()}c.restore();
+const v=c.createRadialGradient(480,290,195,480,300,540);v.addColorStop(0,"#070b1300");v.addColorStop(1,"#070b138a");c.fillStyle=v;c.fillRect(0,0,960,600);
+if(m.state.contact>.1){c.strokeStyle="rgba(255,80,122,"+Math.min(.8,.15+m.state.contact/3)+")";c.lineWidth=13;c.strokeRect(0,0,960,600)}
+c.save();c.translate(825,461);c.fillStyle="#0a1322e9";c.fillRect(0,0,112,112);c.strokeStyle="#a9bac74b";c.strokeRect(.5,.5,112,112);for(let i=1;i<7;i++){c.fillStyle="#425374";c.fillRect(i*112/6-9,0,1.2,112);c.fillRect(0,i*112/6-9,112,1.2)}
+for(const car of pursuit.cars){c.fillStyle="#ff627f";c.fillRect(car.x/1800*112-1.2,car.y/1800*112-1.2,2.4,2.4)}
+for(const [q,co,r] of [[t,"#ffd76f",3.2],[p,"#81ffcf",3.5]]){c.fillStyle=co;c.beginPath();c.arc(q.x/1800*112,q.y/1800*112,r,0,Math.PI*2);c.fill()}
+c.restore()}
+function tick(ts){const dt=Math.min(.05,(ts-last)/1000);last=ts;
+if(mode==="play"){clock+=dt;const input={};for(const k of held)input[keymap[k]]=true;for(const k of touches.values())input[k]=true;drive.step(p,input,dt,blocked);const s=m.state,score=s.score;const hit=pursuit.step(p,s.heat,dt,blocked,clock);m.step(p,dt,hit);if(s.phase!=="playing"){audio.cue(s.phase);setMode(s.phase==="won"?"win":"lose")}else if(s.score!==score)audio.cue("pickup");updateHud();audio.update(p,s.heat);const a=1-Math.exp(-dt*6);cx+=(p.x-cx)*a;cy+=(p.y-cy)*a}
+draw();requestAnimationFrame(tick)}
+reset();requestAnimationFrame(tick);
+</script></body></html>
