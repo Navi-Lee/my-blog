@@ -30,7 +30,7 @@
 	.back-to-top {
 		position: fixed;
 		right: clamp(1rem, 3vw, 2rem);
-		bottom: clamp(1rem, 3vw, 2rem);
+		bottom: calc(clamp(1rem, 3vw, 2rem) + env(safe-area-inset-bottom));
 		z-index: 30;
 		display: grid;
 		width: 44px;

@@ -13,6 +13,7 @@ export default defineConfig({
   },
   integrations: [mdx(), sitemap()],
   markdown: {
+    syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
     shikiConfig: {
       themes: { light: "github-light", dark: "github-dark" },
     },

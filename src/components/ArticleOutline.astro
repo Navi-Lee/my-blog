@@ -13,7 +13,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true">
     <path d="M8 6h11M8 12h11M8 18h11M4 6h.01M4 12h.01M4 18h.01" />
   </svg>
-  <span>大纲</span>
+  <span class="sr-only">大纲</span>
 </button>
 
 <div class="outline-backdrop" aria-hidden="true"></div>
@@ -21,10 +21,7 @@
 <aside id="article-outline" class="article-outline" aria-label="文章大纲" data-pagefind-ignore>
   <div class="outline-panel">
     <div class="outline-header">
-      <div>
-        <p class="outline-kicker">ON THIS PAGE</p>
-        <h2>大纲</h2>
-      </div>
+      <h2>文章目录</h2>
       <button class="outline-close" type="button" aria-label="关闭大纲">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="m6 6 12 12M18 6 6 18" />
@@ -33,9 +30,6 @@
     </div>
     <nav class="outline-nav" aria-label="文章章节">
       <ol class="outline-list"></ol>
-      <p class="outline-empty" hidden>
-        这篇文章暂无可用大纲
-      </p>
     </nav>
   </div>
 </aside>
@@ -44,50 +38,33 @@
   .article-outline {
     position: fixed;
     top: 92px;
-    right: max(1rem, calc((100vw - 1180px) / 2));
-    bottom: 1.5rem;
+    right: max(1rem, calc((100% - 1120px) / 2));
+    bottom: 5rem;
     z-index: 12;
     width: 280px;
     min-width: 0;
     opacity: 1;
-    transform: translate(0, 0);
-    will-change: top, opacity, transform;
     transition:
-      top 0.36s cubic-bezier(0.22, 1, 0.36, 1),
       opacity 0.28s ease,
       transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .article-outline.is-centered {
-    top: 50%;
-    bottom: auto;
-    height: min(720px, calc(100vh - 2rem));
-    transform: translateY(-50%);
   }
   .article-outline.is-outside {
     opacity: 0;
     transform: translateX(44px);
     pointer-events: none;
   }
-  .article-outline.is-centered.is-outside {
-    transform: translate(44px, -50%);
-  }
   .outline-panel {
-    height: 100%;
-    padding: 1.15rem 0 1rem 1.2rem;
-    border-left: 1px solid rgb(var(--border));
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 11rem);
+    padding: 1rem 0;
+    font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
   }
   .outline-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
     margin-bottom: 0.8rem;
-  }
-  .outline-kicker {
-    margin: 0 0 0.2rem;
-    color: var(--accent);
-    font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
   }
   .outline-header h2 {
     margin: 0;
@@ -96,7 +73,7 @@
   }
   .outline-nav {
     position: relative;
-    max-height: calc(100% - 60px);
+    border-left: 1px solid rgb(var(--border));
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -114,15 +91,13 @@
   }
   .outline-list :global(a) {
     display: block;
-    overflow: hidden;
-    padding: 0.38rem 0.65rem 0.38rem
-      calc(0.65rem + (var(--outline-level) - 1) * 0.72rem);
-    border-radius: 7px;
-    color: rgb(var(--gray));
-    font-size: 0.78rem;
-    line-height: 1.45;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+    padding: 0.5rem 0.65rem 0.5rem
+      calc(0.85rem + (var(--outline-level) - 1) * 0.9rem);
+    border-radius: 0 7px 7px 0;
+    color: color-mix(in srgb, rgb(var(--gray-dark)) 55%, rgb(var(--gray)));
+    font-size: 0.925rem;
+    line-height: 1.5;
     transition:
       color 0.18s ease,
       background-color 0.18s ease;
@@ -142,14 +117,9 @@
     top: 0.58rem;
     bottom: 0.58rem;
     left: 0;
-    width: 2px;
+    width: 3px;
     border-radius: 99px;
     background: var(--accent);
-  }
-  .outline-empty {
-    margin: 0;
-    color: rgb(var(--gray));
-    font-size: 0.78rem;
   }
   .outline-trigger,
   .outline-close,
@@ -164,14 +134,15 @@
   @media (max-width: 1080px) {
     .outline-trigger {
       position: fixed;
-      right: 1rem;
-      bottom: 4.8rem;
+      right: clamp(1rem, 3vw, 2rem);
+      bottom: calc(clamp(1rem, 3vw, 2rem) + 54px + env(safe-area-inset-bottom));
       z-index: 31;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      min-height: 42px;
-      padding: 0.55rem 0.8rem;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
       border: 1px solid rgb(var(--border));
       border-radius: 12px;
       background: rgba(var(--surface), 0.9);
@@ -213,17 +184,22 @@
       visibility: visible;
     }
     .outline-panel {
-      position: static;
+      max-height: 100%;
+      height: 100%;
       padding: max(1.25rem, env(safe-area-inset-top)) 1rem 1rem;
       border-left: 0;
     }
     .outline-nav {
-      max-height: calc(100vh - 92px);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .outline-list :global(a) {
+      font-size: 1rem;
+      padding-block: 0.7rem;
     }
     .outline-close {
       display: grid;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
       place-items: center;
       border: 1px solid rgb(var(--border));
       border-radius: 9px;
@@ -245,7 +221,6 @@
 
   @media (prefers-reduced-motion: reduce) {
     .article-outline,
-    .article-outline.is-centered,
     .article-outline.is-outside {
       transition: none;
     }
@@ -257,29 +232,22 @@
   const outline = document.querySelector<HTMLElement>(".article-outline");
   const list = document.querySelector<HTMLOListElement>(".outline-list");
   const outlineNav = document.querySelector<HTMLElement>(".outline-nav");
-  const empty = document.querySelector<HTMLElement>(".outline-empty");
   const trigger = document.querySelector<HTMLButtonElement>(".outline-trigger");
   const closeButton =
     document.querySelector<HTMLButtonElement>(".outline-close");
   const backdrop = document.querySelector<HTMLElement>(".outline-backdrop");
   const articleLayout = document.querySelector<HTMLElement>(".article-layout");
-  const articleTitle = document.querySelector<HTMLElement>(".title");
-  const pageHeader = document.querySelector<HTMLElement>("body > header");
   const pageFooter = document.querySelector<HTMLElement>("body > footer");
 
   function updateOutlinePosition() {
     if (!outline || !articleLayout) return;
     if (window.innerWidth <= 1080) {
-      outline.classList.remove("is-centered", "is-outside");
+      outline.classList.remove("is-outside");
       outline.inert = !outline.classList.contains("is-open");
       return;
     }
 
     const layoutRect = articleLayout.getBoundingClientRect();
-    const headerRect = pageHeader?.getBoundingClientRect();
-    const headerHasPassed = headerRect
-      ? headerRect.bottom <= 0
-      : (articleTitle?.getBoundingClientRect().bottom ?? layoutRect.top) <= 20;
     const articleExitLine = Math.min(360, window.innerHeight * 0.42);
     const footerHasEntered = pageFooter
       ? pageFooter.getBoundingClientRect().top < window.innerHeight
@@ -289,16 +257,8 @@
       layoutRect.top >= window.innerHeight ||
       footerHasEntered;
 
-    outline.classList.toggle("is-centered", headerHasPassed);
     outline.classList.toggle("is-outside", outsideArticle);
     outline.inert = outsideArticle;
-  }
-
-  function shorten(text: string, limit: number) {
-    const characters = Array.from(text);
-    return characters.length > limit
-      ? `${characters.slice(0, limit).join("")}…`
-      : text;
   }
 
   function openOutline(open: boolean) {
@@ -312,8 +272,11 @@
       outline.setAttribute("role", open ? "dialog" : "complementary");
       if (open) outline.setAttribute("aria-modal", "true");
       else outline.removeAttribute("aria-modal");
-      if (open) closeButton?.focus();
-      else if (outline.contains(document.activeElement)) trigger.focus();
+      if (open) {
+        closeButton?.focus({ preventScroll: true });
+        const active = list?.querySelector<HTMLAnchorElement>(".is-active");
+        if (active) followActiveItem(active);
+      } else if (outline.contains(document.activeElement)) trigger.focus();
     }
   }
 
@@ -332,7 +295,7 @@
     if (linkCenter < upperBoundary || linkCenter > lowerBoundary) {
       const targetScrollTop =
         outlineNav.scrollTop + linkCenter - viewportHeight / 2;
-      outlineNav.scrollTo({ top: targetScrollTop, behavior: "smooth" });
+      outlineNav.scrollTo({ top: targetScrollTop, behavior: "auto" });
     }
   }
 
@@ -340,6 +303,9 @@
     const usedIds = new Set<string>();
     const sourceElements = Array.from(
       article.querySelectorAll<HTMLElement>("h1, h2, h3, h4"),
+    );
+    const baseLevel = Math.min(
+      ...sourceElements.map((el) => Number(el.tagName.slice(1))),
     );
     let pointIndex = 0;
     const entries: Array<{ source: HTMLElement; link: HTMLAnchorElement }> = [];
@@ -359,10 +325,10 @@
 
       const item = document.createElement("li");
       item.className = "outline-heading";
-      item.style.setProperty("--outline-level", String(level));
+      item.style.setProperty("--outline-level", String(level - baseLevel + 1));
       const link = document.createElement("a");
       link.href = `#${encodeURIComponent(id)}`;
-      link.textContent = shorten(fullText, 34);
+      link.textContent = fullText;
       link.title = fullText;
       link.addEventListener("click", (event) => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -378,14 +344,17 @@
       entries.push({ source, link });
     }
 
-    empty?.toggleAttribute("hidden", entries.length > 0);
+    if (!entries.length) {
+      outline?.setAttribute("hidden", "");
+      articleLayout?.classList.add("single-column");
+    }
     trigger?.toggleAttribute("hidden", entries.length === 0);
 
     let activeLink: HTMLAnchorElement | undefined;
     let ticking = false;
     function updateActiveItem() {
       updateOutlinePosition();
-      const marker = Math.min(180, window.innerHeight * 0.24);
+      const marker = Math.min(72, window.innerHeight * 0.15);
       let current = entries[0];
       for (const entry of entries) {
         if (entry.source.getBoundingClientRect().top <= marker) current = entry;
@@ -410,10 +379,9 @@
     }
     window.addEventListener("scroll", scheduleActiveUpdate, { passive: true });
     window.addEventListener("resize", scheduleActiveUpdate);
-      updateActiveItem();
-    }
-
-  updateOutlinePosition();
+    new ResizeObserver(scheduleActiveUpdate).observe(article);
+    updateActiveItem();
+  }
 
   trigger?.addEventListener("click", () => openOutline(true));
   closeButton?.addEventListener("click", () => openOutline(false));
