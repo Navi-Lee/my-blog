@@ -1,0 +1,69 @@
+<script>
+  const blocks = document.querySelectorAll<HTMLElement>(
+    ".prose pre > code.language-mermaid",
+  );
+
+  async function setupMermaid() {
+    const url =
+      "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+    const { default: mermaid } = await import(/* @vite-ignore */ url);
+    const diagrams = Array.from(blocks, (code) => ({
+      source: code.textContent ?? "",
+      element: code.closest(".code-block") ?? code.parentElement!,
+    }));
+    const root = document.documentElement;
+
+    async function renderDiagrams() {
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: "strict",
+        suppressErrorRendering: true,
+        theme: root.dataset.theme === "dark" ? "dark" : "default",
+      });
+      for (const [index, diagram] of diagrams.entries()) {
+        try {
+          const { svg } = await mermaid.render(
+            `blog-diagram-${index}`,
+            diagram.source,
+          );
+          const figure = document.createElement("figure");
+          figure.className = "mermaid-chart";
+          figure.innerHTML = svg;
+          // Keep labels readable and let wide diagrams scroll on small screens.
+          const chart = figure.querySelector("svg");
+          if (chart?.style.maxWidth.endsWith("px")) {
+            chart.style.width = chart.style.maxWidth;
+          }
+          diagram.element.replaceWith(figure);
+          diagram.element = figure;
+        } catch (error) {
+          console.warn("Mermaid diagram failed to render", error);
+        }
+      }
+    }
+
+    // Serialize renders so a theme change cannot interrupt an active render.
+    let pending = renderDiagrams();
+    new MutationObserver(() => {
+      pending = pending.then(renderDiagrams);
+    }).observe(root, { attributeFilter: ["data-theme"] });
+  }
+
+  if (blocks.length) {
+    setupMermaid().catch((error) => console.warn("Mermaid unavailable", error));
+  }
+</script>
+
+<style is:global>
+  .prose .mermaid-chart {
+    margin: 1.5rem 0;
+    overflow-x: auto;
+  }
+  .prose .mermaid-chart svg {
+    display: block;
+    margin: auto;
+  }
+  .prose .mermaid-chart p {
+    margin: 0;
+  }
+</style>
